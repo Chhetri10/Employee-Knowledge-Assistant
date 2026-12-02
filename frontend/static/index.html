@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142e2b">
+  <title>Northstar Employee Assistant</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#assistant">Skip to assistant</a>
+  <div class="workspace">
+    <header class="sidebar">
+      <a class="brand" href="/" aria-label="Northstar home">
+        <span class="brand-icon" aria-hidden="true">✳</span>
+        <span>Northstar <small>Employee workspace</small></span>
+      </a>
+      <nav aria-label="Workspace">
+        <a href="#assistant"><span aria-hidden="true">◇</span> Policy assistant</a>
+        <a href="#statistics"><span aria-hidden="true">▥</span> Query statistics</a>
+      </nav>
+      <a class="schema-link" href="/openapi.json">API schema <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="assistant">
+      <section class="hero" aria-labelledby="ask-heading">
+        <div class="hero-content">
+          <h1 id="ask-heading">What would you<br class="wide-break"> like to know?</h1>
+          <p>Find answers about leave, hybrid work, reimbursements, and other Northstar policies.</p>
+        </div>
+        <div class="hero-pattern" aria-hidden="true"></div>
+      </section>
+
+      <section class="panel assistant-panel" aria-label="Ask a policy question">
+        <form id="ask-form">
+          <label for="question">Your question</label>
+          <div class="question-row">
+            <input id="question" name="question" maxlength="400" required
+              placeholder="How many days of annual leave do I get?" autocomplete="off">
+            <button id="submit">Ask <span aria-hidden="true">↑</span></button>
+          </div>
+        </form>
+        <div class="examples" aria-label="Example questions">
+          <button type="button" data-question="How many paid vacation days do I get?">Annual leave <span aria-hidden="true">↗</span></button>
+          <button type="button" data-question="How many days per week can I work from home?">Hybrid work <span aria-hidden="true">↗</span></button>
+          <button type="button" data-question="Do I need receipts for reimbursement?">Expenses <span aria-hidden="true">↗</span></button>
+        </div>
+        <div id="result" role="status" aria-live="polite" hidden>
+          <p id="answer"></p>
+          <p id="source"></p>
+        </div>
+      </section>
+
+      <section id="statistics" aria-labelledby="stats-heading" class="panel stats-panel">
+        <div class="section-heading">
+          <div>
+            <h2 id="stats-heading">Query statistics</h2>
+            <p>Updates after each question.</p>
+          </div>
+          <button id="refresh" type="button"><span aria-hidden="true">↻</span> Refresh</button>
+        </div>
+        <p id="stats-status" role="status"></p>
+        <dl>
+          <div><dt>Questions</dt><dd id="total_questions">—</dd></div>
+          <div><dt>Cache hits</dt><dd id="cache_hits">—</dd></div>
+          <div><dt>Cache hit rate</dt><dd id="cache_hit_rate">—</dd></div>
+          <div><dt>Knowledge base answers</dt><dd id="knowledge_base_answers">—</dd></div>
+          <div><dt>Unanswered</dt><dd id="unanswered">—</dd></div>
+          <div><dt>Cache entries</dt><dd id="cache_entries">—</dd></div>
+        </dl>
+      </section>
+      <footer>Northstar is a fictional organization. This assistant uses sample policies.</footer>
+    </main>
+  </div>
+</body>
+</html>

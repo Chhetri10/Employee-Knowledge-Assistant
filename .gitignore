@@ -1,0 +1,6 @@
+.venv/
+node_modules/
+models/
+var/
+__pycache__/
+
