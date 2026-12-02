@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Employee Knowledge Assistant
 
 Ask questions about fictional Northstar company policies and see whether the answer came from the knowledge base or the semantic cache. The app runs on the CPU, serves a TypeScript frontend through FastAPI, and writes its cache and statistics to SQLite. All packages and model weights are free. The initial downloads require internet access. After setup, inference and the frontend work offline.
@@ -69,3 +70,6 @@ Edit `app/policies.json` and restart the server to update the knowledge base. Po
 - `frontend/src/app.ts` handles the form and statistics.
 - `frontend/static/` contains the browser assets served by FastAPI.
 
+=======
+# Employee-Knowledge-Assistant
+>>>>>>> 103e0c7e628dfab99cdd115eb09eab1f9c079ad9
